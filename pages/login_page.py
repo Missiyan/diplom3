@@ -2,7 +2,6 @@
 from pages.base_page import BasePage
 from locators.login_page_locators import LoginPageLocators
 
-from selenium.webdriver.common.action_chains import ActionChains
 class LoginPage(BasePage):
 
 
@@ -22,9 +21,7 @@ class LoginPage(BasePage):
 
     def click_login(self):
         button = self.find(LoginPageLocators.BUTTON_LOG_IN)
-        print(f"Кнопка Войти: {button.get_attribute('class')}")
         button.click()
-        print(f"URL после клика: {self.driver.current_url}")
 
     def click_forgot_password(self):
         self.wait_for_page_loaded()
@@ -36,3 +33,6 @@ class LoginPage(BasePage):
         self.enter_email(email)
         self.enter_password(password)
         self.click_login()
+
+    def is_email_field_displayed(self) -> bool:
+        return self.is_displayed(LoginPageLocators.FIELD_EMAIL)

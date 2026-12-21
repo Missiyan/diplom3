@@ -8,6 +8,14 @@ class ForgotPasswordPage(BasePage):
 
     def click_restore(self):
         button = self.find(ForgotPasswordPageLocators.BUTTON_RECOVERY)
-        print(f"Кнопка Восстановить: {button.get_attribute('class')}")
         self.wait_for_page_loaded()
         button.click()
+
+    def is_recovery_form_displayed(self) -> bool:
+        return self.is_displayed(ForgotPasswordPageLocators.TEXT_RECOVERY_FORM)
+
+    def wait_reset_password_url(self):
+        self.wait_until_url_contains("reset-password")
+
+    def is_reset_password_url(self) -> bool:
+        return "reset-password" in self.get_current_url()

@@ -12,3 +12,7 @@ class OrderFeedPageLocators:
         ".//ul[@class='OrderFeed_orderListReady__1YFem OrderFeed_orderList__cBvyi']/li[last()]",
     )
     ORDER_ID = ".//p[contains(@class, 'text text_type_digits-default') and contains(text(), '{order_id}')]"
+    ALL_ORDERS_AT_FEED = (
+        By.XPATH,
+        "//div[contains(@class, 'OrderHistory_textBox')]//p[contains(@class, 'text_type_digits-default')]"
+    )

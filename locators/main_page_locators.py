@@ -6,8 +6,8 @@ class MainPageLocators:
     PERSONAL_ACCOUNT_BUTTON = (By.XPATH, "//a[.//p[contains(normalize-space(), 'Личный Кабинет')]]")
     TEXT_COLLECT_BURGER = (By.XPATH, ".//*[text()='Соберите бургер']")
     TEXT_ORDER_FEED = (By.XPATH, ".//*[text()='Лента заказов']")
-    BURGER_INGREDIENT = ("(//a[contains(@class, 'BurgerIngredient_ingredient')])[{index}]")
-    INGREDIENT_COUNTER = "(.//p[@class='counter_counter__num__3nue1'])[{index}]"
+    BURGER_INGREDIENT = (By.XPATH, "(//a[contains(@class, 'BurgerIngredient_ingredient')])[{index}]")
+    INGREDIENT_COUNTER = (By.XPATH, "(.//p[@class='counter_counter__num__3nue1'])[{index}]")
     TEXT_INGREDIENT_DETAILS = (By.XPATH, ".//*[text()='Детали ингредиента']")
     BUTTON_CLOSE_INGREDIENT_DETAILS = (By.XPATH, ".//button[contains(@class, 'Modal_modal__close_modified')]")
     MODAL_OVERLAY = (By.XPATH,"//div[contains(@class, 'Modal_modal_overlay')]")

@@ -1,5 +1,5 @@
 import pytest
-
+from pages.main_page import MainPage
 from helpers.api_client import create_user_api, delete_user_api
 from helpers.user_generator import generate_email
 from selenium import webdriver
@@ -50,3 +50,17 @@ def user_data():
     except Exception:
         pass
 
+
+@pytest.fixture
+def opened_ingredient_modal(driver):
+    main = MainPage(driver)
+    main.click_ingredient()
+    main.wait_ingredient_modal_opened()
+    return main
+
+@pytest.fixture
+def logged_in_main_page(driver, user_data):
+    main = MainPage(driver)
+    main.open_home()
+    main.login_via_api(user_data["email"], user_data["password"])
+    return main
