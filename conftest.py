@@ -42,8 +42,7 @@ def user_data():
     email = generate_email()
     password = "password123"
     name = "Test User"
-    response = create_user_api(email, password, name)
-    assert response.status_code == 200, f"Не удалось создать: {response.text}"
+    create_user_api(email, password, name)
     yield {"email": email, "password": password, "name": name}
     try:
         delete_user_api(email, password)

@@ -1,7 +1,7 @@
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
-import requests
-from data import LOCAL_STORAGE_ACCESS_TOKEN, LOCAL_STORAGE_REFRESH_TOKEN, URL_API_LOGIN
+from helpers.api_client import login_user_api
+from data import LOCAL_STORAGE_ACCESS_TOKEN, LOCAL_STORAGE_REFRESH_TOKEN
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.action_chains import ActionChains
 from seletools.actions import drag_and_drop
@@ -31,6 +31,12 @@ class BasePage:
     def is_displayed(self, locator):
         return self.find(locator).is_displayed()
 
+    def enter_text_via_script(self, locator, value):
+        field = self.find(locator)
+        self.execute_script("""
+            arguments[0].value = arguments[1];
+            arguments[0].dispatchEvent(new Event('input', { bubbles: true }));
+        """, field, value)
 
     def click_element(self, locator):
         element = WebDriverWait(self.driver, 15).until(
@@ -71,19 +77,11 @@ class BasePage:
 
     def login_via_api(self, email, password):
         self.clear_browser_data()
-        data = self._api_login(email, password)
+        data = login_user_api(email, password)
         self.set_local_storage(LOCAL_STORAGE_ACCESS_TOKEN, data["accessToken"])
         self.set_local_storage(LOCAL_STORAGE_REFRESH_TOKEN, data["refreshToken"])
         self.refresh()
         self.wait_for_page_loaded()
-
-    def _api_login(self, email, password) -> dict:
-        response = requests.post(
-            URL_API_LOGIN,
-            json={"email": email, "password": password},
-        )
-        assert response.status_code == 200, f"API-логин не прошёл: {response.text}"
-        return response.json()
 
     def wait_until_url_contains(self, text, timeout=10):
         self.wait.until(EC.url_contains(text))

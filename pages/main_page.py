@@ -1,7 +1,6 @@
 from pages.base_page import BasePage
 from locators.base_locators import BaseLocators
 from locators.main_page_locators import MainPageLocators
-from selenium.webdriver.common.by import By
 from selenium.webdriver.common.action_chains import ActionChains
 from seletools.actions import drag_and_drop
 from data import TEXT_COLLECT_BURGER, URL_HOME
@@ -21,14 +20,14 @@ class MainPage(BasePage):
 
     def click_ingredient(self, index=1):
         self.wait_for_page_loaded()
-        self.wait_until_invisible(MainPageLocators.MODAL_OVERLAY)
+        self.wait_until_invisible(BaseLocators.MODAL_OVERLAY)
         locator = self.locator_with_param(MainPageLocators.BURGER_INGREDIENT, index=index)
         self.click(locator)
 
     def close_ingredient_details(self):
         self.wait_for_page_loaded()
         self.move_to_element_and_click(MainPageLocators.BUTTON_CLOSE_INGREDIENT_DETAILS)
-        self.wait_until_invisible(MainPageLocators.MODAL_OVERLAY)
+        self.wait_until_invisible(BaseLocators.MODAL_OVERLAY)
 
     def get_ingredient_counter(self, index=1):
         locator = self.locator_with_param(MainPageLocators.INGREDIENT_COUNTER, index=index)
@@ -78,6 +77,3 @@ class MainPage(BasePage):
 
     def open_home(self):
         self.open(URL_HOME)
-
-    def xpath(self, value: str):
-        return (By.XPATH, value)

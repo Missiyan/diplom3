@@ -10,7 +10,6 @@ class MainPageLocators:
     INGREDIENT_COUNTER = (By.XPATH, "(.//p[@class='counter_counter__num__3nue1'])[{index}]")
     TEXT_INGREDIENT_DETAILS = (By.XPATH, ".//*[text()='Детали ингредиента']")
     BUTTON_CLOSE_INGREDIENT_DETAILS = (By.XPATH, ".//button[contains(@class, 'Modal_modal__close_modified')]")
-    MODAL_OVERLAY = (By.XPATH,"//div[contains(@class, 'Modal_modal_overlay')]")
     DROP_ZONE_CONSTRUCTOR = (By.XPATH, "//div[contains(@class, 'constructor-element_pos_bottom')]")
 
     BUTTON_PLACE_ORDER = (By.XPATH, ".//button[text()='Оформить заказ']")

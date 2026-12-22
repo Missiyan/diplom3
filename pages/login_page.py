@@ -6,18 +6,10 @@ class LoginPage(BasePage):
 
 
     def enter_email(self, email):
-        field = self.find(LoginPageLocators.FIELD_EMAIL)
-        self.driver.execute_script("""
-            arguments[0].value = arguments[1];
-            arguments[0].dispatchEvent(new Event('input', { bubbles: true }));
-        """, field, email)
+        self.enter_text_via_script(LoginPageLocators.FIELD_EMAIL, email)
 
     def enter_password(self, password):
-        field = self.find(LoginPageLocators.FIELD_PASSWORD)
-        self.driver.execute_script("""
-            arguments[0].value = arguments[1];
-            arguments[0].dispatchEvent(new Event('input', { bubbles: true }));
-        """, field, password)
+        self.enter_text_via_script(LoginPageLocators.FIELD_PASSWORD, password)
 
     def click_login(self):
         button = self.find(LoginPageLocators.BUTTON_LOG_IN)
